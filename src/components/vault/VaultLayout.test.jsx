@@ -45,18 +45,22 @@ function renderLayout() {
 describe('VaultLayout theme class', () => {
   beforeEach(() => { localStorage.clear() })
 
-  it('applies vault-theme class by default (flag off)', () => {
-    const { container } = renderLayout()
-    const root = container.querySelector('.vault-theme, .vault-theme-warm')
-    expect(root).toHaveClass('vault-theme')
-    expect(root).not.toHaveClass('vault-theme-warm')
-  })
-
-  it('applies vault-theme-warm when flag is on', () => {
-    setFeatureFlag('vault_redesign', true)
+  it('applies vault-theme-warm by default (redesign is DEFAULT_ON, light mode)', () => {
+    // vault_redesign is now default-on via useFeatureFlag's DEFAULT_ON set,
+    // so a brand-new user with no localStorage entry lands on the warm
+    // redesigned layout. Explicit opt-out (setFeatureFlag(_, false)) is
+    // covered by the classic-layout test below.
     const { container } = renderLayout()
     const root = container.querySelector('.vault-theme, .vault-theme-warm')
     expect(root).toHaveClass('vault-theme-warm')
     expect(root).not.toHaveClass('vault-theme')
+  })
+
+  it('applies vault-theme when the user has opted into classic layout', () => {
+    setFeatureFlag('vault_redesign', false)
+    const { container } = renderLayout()
+    const root = container.querySelector('.vault-theme, .vault-theme-warm')
+    expect(root).toHaveClass('vault-theme')
+    expect(root).not.toHaveClass('vault-theme-warm')
   })
 })

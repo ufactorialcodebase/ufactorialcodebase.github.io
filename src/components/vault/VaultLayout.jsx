@@ -81,11 +81,13 @@ export default function VaultLayout() {
         <AcceptanceGate />
         <BetaWelcome />
         <OnboardingTour onComplete={() => setTourDone(true)} />
-        {/* Spotlight sequence chains off the welcome tour; only meaningful
-            on the chat tab where the composer anchor is visible, and only
-            with the redesigned rail (v1 rail lacks the Memory/Notebook
-            cluster anchors steps 2-4 point at). */}
-        <SpotlightTour enabled={tourDone && isChatActive && flagOn} />
+        {/* Spotlight sequence chains off the welcome tour. Only meaningful
+            on the chat tab where the composer anchor is visible. The
+            redesigned rail is now the default (see useFeatureFlag DEFAULT_ON)
+            so the cluster anchors steps 2-4 point at exist for every user
+            who hasn't explicitly opted into classic layout — the flag check
+            is left out so users on the default path see the tour once. */}
+        <SpotlightTour enabled={tourDone && isChatActive} />
         {toast && (
           <div className="fixed top-4 right-4 z-50 px-4 py-3 rounded-lg bg-emerald-600 text-white text-sm font-medium shadow-lg">
             {toast}
